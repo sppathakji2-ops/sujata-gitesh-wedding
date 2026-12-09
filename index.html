@@ -9,7 +9,6 @@
     :root {
       --primary: #0b4f8a;
       --gold: #c99b3b;
-      --card-bg: #ffffff;
       --text-dark: #1d2b3a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,27 +27,22 @@
       background: radial-gradient(circle at top, #d7ecfb 0%, #ffffff 60%, #dfeef9 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: 36px 20px 0; text-align: center;
-      transition: transform 1s ease, opacity 0.8s ease;
-    }
-    #opening-screen.opened {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
+      transition: all 0.9s ease;
     }
     .mantra-top { font-size: 0.9rem; color: #8a5a19; font-weight: 600; margin-bottom: 6px; }
     .open-circle {
       width: 235px; height: 235px; border-radius: 50%;
-      border: 2px solid rgba(201, 155, 59, 0.6);
+      border: 2px solid rgba(201, 155, 59, 0.65);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(255,255,255,0.85);
-      box-shadow: 0 12px 35px rgba(11, 79, 138, 0.12);
+      background: #ffffff;
+      box-shadow: 0 12px 35px rgba(11, 79, 138, 0.15);
       cursor: pointer;
     }
     .couple-title { font-size: 2.2rem; color: #162436; margin: 6px 0; }
     .tap-btn {
       background: linear-gradient(135deg, #d4a644 0%, #b58424 100%);
-      color: #fff; border: none; padding: 10px 26px; border-radius: 30px;
-      font-weight: 600; letter-spacing: 1.5px; font-size: 0.82rem; cursor: pointer;
+      color: #fff; border: none; padding: 11px 28px; border-radius: 30px;
+      font-weight: 600; letter-spacing: 1.5px; font-size: 0.85rem; cursor: pointer;
     }
     .shivling-art { width: 200px; max-width: 65%; margin-top: auto; }
 
@@ -200,17 +194,17 @@
   </audio>
   <button id="music-btn" onclick="toggleMusic()">🎵</button>
 
-  <div id="opening-screen">
+  <div id="opening-screen" onclick="openInvitation()">
     <div style="margin-top: 10px;">
       <p class="mantra-top">॥ ॐ नमः शिवाय • श्री गणेशाय नमः ॥</p>
       <p class="cinzel" style="font-size: 0.8rem; letter-spacing: 2px; color: #5a6b7c;">THE WEDDING CELEBRATION OF</p>
       <h1 class="couple-title">Sujata & Gitesh</h1>
     </div>
 
-    <div class="open-circle" onclick="openInvitation()">
+    <div class="open-circle">
       <span style="font-size: 2.1rem; color: var(--gold);">🔱</span>
       <h2 class="cinzel" style="font-size: 1.5rem; margin: 8px 0; color: #162436;">S & G</h2>
-      <button class="tap-btn">TAP TO OPEN</button>
+      <button type="button" class="tap-btn">TAP TO OPEN</button>
     </div>
 
     <svg class="shivling-art" viewBox="0 0 200 160" xmlns="http://w3.org">
@@ -228,3 +222,7 @@
 
   <div class="container">
     <div class="section" style="margin-top: 10px;">
+      <p style="font-size: 0.85rem; color: #8a5a19; font-weight: 600; margin-bottom: 8px;">॥ श्री गणेशाय नमः ॥</p>
+      <span class="badge">Sacred Celebration</span>
+      <h2 class="section-title">The Divine Union</h2>
+
