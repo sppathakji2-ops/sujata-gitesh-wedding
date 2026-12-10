@@ -329,6 +329,26 @@ body.opened #music,body.opened #rsvp{opacity:1;pointer-events:auto}
 .peacock-stage .flightpath{position:absolute;inset:0;width:100%;height:100%}
 #peacock{position:absolute;left:0;top:0;width:230px;will-change:transform;filter:drop-shadow(0 12px 14px rgba(20,40,90,.25))}
 #peacock svg{display:block;width:100%;overflow:visible}
+
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3c4;animation:tw 2.6s ease-in-out infinite alternate}
+#diyas{padding-bottom:96px}
+.diya-row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;width:100%;max-width:370px;padding:0 4px;margin-top:20px;min-height:150px}
+.diya-row::before{content:"";position:absolute;left:0;right:0;bottom:30px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,169,55,.7),transparent)}
+.dy{position:relative;width:46px;text-align:center}
+.dy svg{width:46px;display:block;overflow:visible}
+.dy .glow{position:absolute;left:50%;top:-6px;width:120px;height:120px;margin-left:-60px;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .9s,transform .9s;
+  background:radial-gradient(circle,rgba(255,190,80,.55),rgba(255,150,40,.12) 45%,transparent 70%);pointer-events:none}
+.dy .fl1{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .5s}
+.dy.lit .fl1{transform:scale(1);opacity:1;animation:flick .45s ease-in-out infinite alternate .7s}
+.dy.lit .glow{opacity:1;transform:scale(1)}
+.dy .no{display:block;margin-top:6px;font-family:var(--deva);font-size:1rem;color:rgba(246,224,160,.45);transition:.6s}
+.dy.lit .no{color:var(--gold-l);text-shadow:0 0 10px rgba(255,190,80,.8)}
+.dy .bowl{transition:filter .8s}.dy.lit .bowl{filter:drop-shadow(0 0 6px rgba(255,190,80,.7))}
+.diya-cap{margin-top:30px;font:500 .62rem var(--cap);letter-spacing:.4em;color:var(--gold)}
+.diya-fin{margin-top:26px;font-family:var(--deva);font-size:1.35rem;color:var(--gold-l);opacity:0;transform:translateY(16px);transition:1.2s}
+.diya-fin small{display:block;font-family:var(--script);font-size:2.4rem;margin-top:8px;color:#fff3d2}
+.diya-fin.show{opacity:1;transform:none}
 </style>
 </head>
 <body class="locked">
@@ -410,11 +430,11 @@ body.opened #music,body.opened #rsvp{opacity:1;pointer-events:auto}
   <div class="fam-wrap">
     <div class="fam foil reveal"><div class="tag">THE BRIDE · दुल्हन</div>
       <div class="who gold-text">Sujata Pandey</div><div class="rel">Daughter of</div>
-      <div class="par">Mr. Pramod S Pandey<i>&amp;</i>Mrs. Suhagmati P Pandey</div></div>
+      <div class="par">Mrs. Suhagmati P Pandey<i>&amp;</i>Mr. Pramod S Pandey</div></div>
     <div class="and gold-text reveal">&amp;</div>
     <div class="fam foil reveal"><div class="tag">THE GROOM · दूल्हा</div>
       <div class="who gold-text">Gitesh Mishra</div><div class="rel">Son of</div>
-      <div class="par">Mr. Bhupendra Mishra<i>&amp;</i>Mrs. Munni Mishra</div></div>
+      <div class="par">Mrs. Munni Mishra<i>&amp;</i>Mr. Bhupendra Mishra</div></div>
   </div>
 </section>
 
@@ -488,30 +508,19 @@ body.opened #music,body.opened #rsvp{opacity:1;pointer-events:auto}
   <div class="swipe">← SWIPE →</div>
 </section>
 
-<!-- ============ RSVP ============ -->
-<section id="rsvpSec" class="light alt sc-d">
-  <div class="kicker reveal">Your Presence</div>
-  <h2 class="reveal d1">Guest RSVP<span class="hi">अपनी उपस्थिति बताएँ</span></h2>
+<!-- ============ SAAT PHERE · DIYAS ============ -->
+<section id="diyas" class="dark" style="background:var(--noise),linear-gradient(180deg,#16030a,#2a0f3a 55%,#3a0f2a)">
+  <div class="stars" id="stars"></div>
+  <div class="kicker reveal">Saat Phere · Saat Vachan</div>
+  <h2 class="reveal d1">Saat Janam ka Saath<span class="hi">सात फेरे, सात वचन</span></h2>
   <div class="orn reveal"><svg><use href="#lotus"/></svg></div>
-  <div class="rsvp-by reveal">Kripya 15 January 2027 tak batayein</div>
-  <form class="form foil reveal" id="rsvpForm" novalidate>
-    <label>Aapka Naam</label>
-    <input type="text" id="fName" placeholder="Poora naam" autocomplete="name">
-    <label>Mobile Number</label>
-    <input type="tel" id="fPhone" placeholder="10 digit number" autocomplete="tel">
-    <label>Kya aap aa rahe hain?</label>
-    <select id="fAtt"><option value="Haan, zaroor aaunga/aaungi">Haan, zaroor aayenge 🙏</option><option value="Maaf kijiye, nahi aa paunga/paungi">Maaf kijiye, nahi aa paayenge</option></select>
-    <label>Kitne log</label>
-    <div class="stepper"><button type="button" id="gMinus">−</button><b id="gNum">1</b><button type="button" id="gPlus">+</button></div>
-    <label>Kaun-kaun se kaaryakram</label>
-    <div class="pills" id="fEvents"></div>
-    <div class="err" id="fErr">Kripya apna naam likhein.</div>
-    <button class="btn wa" type="submit">💬 &nbsp;Send to WhatsApp</button>
-  </form>
+  <div class="diya-row" id="diyaRow"></div>
+  <div class="diya-cap" id="diyaCap">0 / 7</div>
+  <div class="diya-fin" id="diyaFin">॥ जन्म-जन्म का साथ ॥<small>Gitesh &amp; Sujata</small></div>
 </section>
 
 <!-- ============ VENUE ============ -->
-<section id="venue" class="light">
+<section id="venue" class="light sc-d">
   <div class="kicker reveal">Venue</div>
   <h2 class="reveal d1">Vivah Sthal<span class="hi">विवाह स्थल</span></h2>
   <div class="orn reveal"><svg><use href="#lotus"/></svg></div>
@@ -592,7 +601,7 @@ body.opened #music,body.opened #rsvp{opacity:1;pointer-events:auto}
     <a class="phone gold-text" href="tel:+917738534756">+91 77385 34756</a>
     <div class="row">
       <a class="btn gold" style="margin:0" href="tel:+917738534756">📞 &nbsp;Call karein</a>
-      <a class="btn wa" id="wa2" target="_blank" rel="noopener">💬 &nbsp;WhatsApp par RSVP</a>
+      <a class="btn wa" id="wa2" target="_blank" rel="noopener">💬 &nbsp;WhatsApp par message karein</a>
     </div>
   </div>
 </section>
@@ -612,7 +621,6 @@ body.opened #music,body.opened #rsvp{opacity:1;pointer-events:auto}
 </main>
 
 <button id="music" title="Music on/off">♪</button>
-<a id="rsvp" target="_blank" rel="noopener">💬 RSVP</a>
 
 <script>
 const C = {
@@ -623,7 +631,7 @@ const C = {
 C.maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.address);
 const $ = s => document.querySelector(s);
 const wamsg = encodeURIComponent("Namaste! Gitesh & Sujata ki shaadi ke liye main/hum aa rahe hain. 🙏");
-$("#rsvp").href = $("#wa2").href = `https://wa.me/${C.wa}?text=${wamsg}`;
+$("#wa2").href = `https://wa.me/${C.wa}?text=${wamsg}`;
 $("#mapBtn").href = C.maps;
 $("#copyBtn").onclick = async e => {
   try{ await navigator.clipboard.writeText(C.address); e.target.textContent="✓  Copy ho gaya"; }
@@ -768,22 +776,6 @@ EVENTS.forEach((e,i)=>{
 if(PHOTOS.length){ $("#gallery").style.display="flex";
   $("#galTrack").innerHTML=PHOTOS.map((p,i)=>`<div class="pol" style="--r:${i%2?2.2:-2.2}deg"><img loading="lazy" src="${p.src}" alt=""><span>${p.cap||""}</span></div>`).join(""); }
 
-/* RSVP */
-(function(){
-  const evs=["Haldi","Mehendi","Sangeet","Baraat","Phere"]; let n=1;
-  const box=$("#fEvents"); evs.forEach(e=>{const b=document.createElement("button");b.type="button";b.className="on";b.textContent=e;b.onclick=()=>b.classList.toggle("on");box.appendChild(b)});
-  $("#gPlus").onclick=()=>{n=Math.min(12,n+1);$("#gNum").textContent=n}; $("#gMinus").onclick=()=>{n=Math.max(1,n-1);$("#gNum").textContent=n};
-  $("#rsvpForm").addEventListener("submit",e=>{
-    e.preventDefault(); const name=$("#fName").value.trim(), ph=$("#fPhone").value.trim(), att=$("#fAtt").selectedIndex===0;
-    if(!name){ $("#fErr").style.display="block"; $("#fName").focus(); return; } $("#fErr").style.display="none";
-    const picked=[...box.querySelectorAll(".on")].map(b=>b.textContent).join(", ")||"—";
-    let m=`🙏 Namaste!\\nMain ${name}${ph?" ("+ph+")":""} — `+(att?`Gitesh & Sujata ki shaadi mein zaroor aaunga/aaungi.\\nKul log: ${n}\\nKaaryakram: ${picked}`:`Maaf kijiye, shaadi mein nahi aa paunga/paungi. Aapko dher saari shubhkamnayein!`);
-    m=m.replace(/\\\\n/g,"\\n");
-    const url=`https://wa.me/${C.wa}?text=${encodeURIComponent(m)}`; window.open(url,"_blank")||(location.href=url);
-    if(att) fxConfetti(innerWidth/2,innerHeight*.6,80);
-  });
-})();
-
 /* Kalash reveal */
 (function(){
   const rv=$("#rv");
@@ -924,6 +916,33 @@ document.addEventListener("visibilitychange",()=>{ if(!ctx||!on) return; documen
     wfi.setAttribute("transform",`rotate(${-85+62*Math.sin(ph-.5)})`);
     feathers.forEach((g,i)=>{ const a=+g.dataset.base+Math.sin(ph*.9-i*.35)*3.2; g.setAttribute("transform",`rotate(${a-180} 98 86)`); });
     if(p>0&&p<1&&Math.abs(scrollY-lastSpark)>38){ lastSpark=scrollY; fxBurst(r.left+x+60,r.top+y+80,2); }
+  }
+  addEventListener("scroll",()=>{ if(!tk){tk=true;requestAnimationFrame(upd)} },{passive:true}); addEventListener("resize",upd); upd();
+})();
+
+
+/* ===== Saat diye: scroll ke saath ek-ek karke jalte hain ===== */
+(function(){
+  const row=$("#diyaRow"), cap=$("#diyaCap"), fin=$("#diyaFin"), sec=$("#diyas"); if(!row) return;
+  const dev=["१","२","३","४","५","६","७"]; const items=[];
+  for(let i=0;i<7;i++){
+    const d=document.createElement("div"); d.className="dy";
+    d.innerHTML=`<div class="glow"></div><svg viewBox="0 0 46 74"><defs><linearGradient id="dg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dd92"/><stop offset=".6" stop-color="#c99a38"/><stop offset="1" stop-color="#8c6521"/></linearGradient></defs>
+      <g class="fl1"><path d="M23 4c9 13 14 20 9 31-3 7-15 7-18 0-5-11 4-18 9-31z" fill="#ff8a1f"/><path d="M23 18c5 8 8 12 5 19-2 4-8 4-10 0-3-7 2-11 5-19z" fill="#ffe27a"/></g>
+      <g class="bowl"><path d="M2 46h42c0 14-9 24-21 24S2 60 2 46z" fill="url(#dg${i})"/><ellipse cx="23" cy="46" rx="21" ry="5" fill="#e6bd57"/><ellipse cx="23" cy="46" rx="15" ry="3" fill="#5a2a0a"/><path d="M8 54q15 8 30 0" fill="none" stroke="#fff3c4" stroke-width=".9" opacity=".6"/></g>
+      <path d="M23 46v-9" stroke="#3a1a06" stroke-width="2" stroke-linecap="round"/></svg><span class="no">${dev[i]}</span>`;
+    row.appendChild(d); items.push(d);
+  }
+  // taare
+  const st=$("#stars"); for(let i=0;i<40;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.top=Math.random()*100+"%";e.style.animationDelay=(-Math.random()*3)+"s";st.appendChild(e)}
+  let done=false, last=-1, tk=false;
+  function upd(){
+    tk=false; const r=row.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.max(0,Math.min(1,(vh*.88-r.top)/(vh*.5))); const n=Math.floor(p*7.999);
+    const cnt=p>=1?7:n;
+    if(cnt!==last){ items.forEach((d,i)=>d.classList.toggle("lit",i<cnt)); cap.textContent=cnt+" / 7"; last=cnt; }
+    if(cnt===7&&!done){ done=true; fin.classList.add("show"); const b=sec.getBoundingClientRect(); fxConfetti(innerWidth/2,r.top+30,90); }
+    if(cnt<7&&done&&p<.5){ done=false; fin.classList.remove("show"); }
   }
   addEventListener("scroll",()=>{ if(!tk){tk=true;requestAnimationFrame(upd)} },{passive:true}); addEventListener("resize",upd); upd();
 })();
